@@ -149,7 +149,8 @@
       mostrarDigitando()
 
       try {
-        const resposta = await fetch('/api/groq-chat', {
+        const destino = typeof window.ingressoApiUrl === 'function' ? window.ingressoApiUrl('/groq-chat') : '/api/groq-chat'
+        const resposta = await fetch(destino, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'

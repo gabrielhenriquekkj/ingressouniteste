@@ -47,7 +47,7 @@
         corpo: { email: email.value.trim(), senha: senha.value }
       })
       AdminUI.definirCsrf(resposta?.dados?.csrfToken || '')
-      location.replace('/admin/dashboard/')
+      location.replace(new URL('dashboard.html', document.baseURI).href)
     } catch (erroReq) {
       mostrarErro(erroReq.message)
       if (erroReq.status === 401) {
@@ -61,6 +61,6 @@
   })
 
   AdminUI.sessao().then(resposta => {
-    if (resposta?.sucesso) location.replace('/admin/dashboard/')
+    if (resposta?.sucesso) location.replace(new URL('dashboard.html', document.baseURI).href)
   }).catch(() => {})
 })()

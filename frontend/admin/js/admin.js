@@ -135,9 +135,13 @@
     } catch { /* armazenamento indisponível */ }
   }
 
+  function urlAdmin(caminho) {
+    return new URL(caminho, document.baseURI).href
+  }
+
   function redirectLogin(motivo = 'sessao') {
     definirCsrf('')
-    global.location.replace(`/admin/?motivo=${encodeURIComponent(motivo)}`)
+    global.location.replace(urlAdmin('./?motivo=' + encodeURIComponent(motivo)))
   }
 
   async function requisicao(caminho, opcoes = {}) {
@@ -154,7 +158,8 @@
 
     let resposta
     try {
-      resposta = await fetch(caminho, {
+      const destino = typeof global.ingressoApiUrl === 'function' ? global.ingressoApiUrl(caminho) : caminho
+      resposta = await fetch(destino, {
         method: metodo,
         headers: cabecalhos,
         body: corpo,
@@ -190,7 +195,8 @@
   async function baixar(caminho, nomeArquivo) {
     let resposta
     try {
-      resposta = await fetch(caminho, { credentials: 'same-origin', cache: 'no-store' })
+      const destino = typeof global.ingressoApiUrl === 'function' ? global.ingressoApiUrl(caminho) : caminho
+      resposta = await fetch(destino, { credentials: 'same-origin', cache: 'no-store' })
     } catch {
       throw new Error('Não foi possível conectar ao servidor.')
     }
@@ -245,7 +251,7 @@
       toast(erro.message, 'erro')
     } finally {
       definirCsrf('')
-      global.location.replace('/admin/?motivo=saida')
+      global.location.replace(urlAdmin('./?motivo=saida'))
     }
   }
 

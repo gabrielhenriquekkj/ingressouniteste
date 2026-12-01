@@ -1,7 +1,8 @@
-const URL_API = '/api/groq-chat'
-
 async function enviarMensagem(mensagem) {
-  const resposta = await fetch(URL_API, {
+  const destino = typeof window.ingressoApiUrl === 'function'
+    ? window.ingressoApiUrl('/groq-chat')
+    : '/api/groq-chat'
+  const resposta = await fetch(destino, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'

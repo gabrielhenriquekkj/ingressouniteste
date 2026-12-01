@@ -115,7 +115,10 @@ async function adminRequisicao(caminho, opcoes) {
     if (csrf) cabecalhos['X-CSRF-Token'] = csrf
   }
 
-  const resposta = await fetch('/api/admin' + caminho, {
+  const destino = typeof window.ingressoApiUrl === 'function'
+    ? window.ingressoApiUrl('/admin' + caminho)
+    : '/api/admin' + caminho
+  const resposta = await fetch(destino, {
     method: metodo,
     headers: cabecalhos,
     body: corpo,
@@ -143,7 +146,7 @@ async function trackEventoPublico(evento, detalhes) {
   ultimoEventoPublico.set(chave, agora)
 
   try {
-    await fetch('/api/telemetria', {
+    await fetch(typeof window.ingressoApiUrl === 'function' ? window.ingressoApiUrl('/telemetria') : '/api/telemetria', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       credentials: 'same-origin',
@@ -564,7 +567,9 @@ async function adminCarregarHistorico() {
 
 async function adminBaixarRelatorio(id, formato) {
   try {
-    const resposta = await fetch('/api/admin/relatorios/' + encodeURIComponent(id) + '/download?formato=' + encodeURIComponent(formato), {
+    const caminho = '/admin/relatorios/' + encodeURIComponent(id) + '/download?formato=' + encodeURIComponent(formato)
+    const destino = typeof window.ingressoApiUrl === 'function' ? window.ingressoApiUrl(caminho) : '/api' + caminho
+    const resposta = await fetch(destino, {
       credentials: 'same-origin',
       cache: 'no-store'
     })

@@ -76,6 +76,18 @@ function rotuloDemanda(demanda) {
   return t('demanda.baixa')
 }
 
+function traduzirRotulo(valor) {
+  if (valor == null || valor === '') return ''
+  const chave = 'rotulo.' + String(valor)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+  const texto = t(chave)
+  return texto === chave ? String(valor) : texto
+}
+
 function skeleton(quantidade) {
   return Array.from({ length: quantidade }, () =>
     '<div class="skeleton" style="height:11rem"></div>'
@@ -155,10 +167,10 @@ function montarNavbar(paginaAtiva) {
     '<span class="hidden sm:inline" data-i18n="nav.marca">' + t('nav.marca') + '</span></span>' +
     '</a>' +
     '<div class="nav-actions">' +
-    '<nav class="nav-links" aria-label="Navegação principal">' + itens + '</nav>' +
-    '<button type="button" id="btnAbrirAdmin" class="btn btn-quiet" data-abrir-admin aria-label="Abrir área administrativa">' +
+    '<nav class="nav-links" aria-label="' + escapeHTML(t('nav.navegacao')) + '">' + itens + '</nav>' +
+    '<button type="button" id="btnAbrirAdmin" class="btn btn-quiet" data-abrir-admin aria-label="' + escapeHTML(t('nav.abrirAdmin')) + '">' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>' +
-    '<span data-i18n="nav.admin">Área Admin</span></button>' +
+    '<span data-i18n="nav.admin">' + t('nav.admin') + '</span></button>' +
     '<button type="button" class="icon-btn" data-tema-toggle aria-label="' + escapeHTML(t('nav.tema')) + '" aria-pressed="' + (tema === 'dark') + '">' +
     '<span data-tema-icone>' + iconeTema + '</span></button>' +
     montarSeletorIdioma() +

@@ -1,4 +1,4 @@
-const NOME_CACHE = 'ingresso-v3'
+const NOME_CACHE = 'ingresso-v4'
 
 const RAIZ = self.registration.scope
 

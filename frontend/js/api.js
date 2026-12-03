@@ -125,13 +125,13 @@ function responderEstatico(caminho) {
 
   if (partes[0] === 'cursos' && partes[1] && typeof detalheCursoDemo === 'function') {
     const curso = detalheCursoDemo(partes[1])
-    if (!curso) return { sucesso: false, mensagem: 'Curso não encontrado.' }
+    if (!curso) return { sucesso: false, mensagem: t('api.cursoNaoEncontrado') }
     return { sucesso: true, mensagem: 'Curso demonstrado com sucesso.', dados: curso }
   }
 
   if (partes[0] === 'instituicoes' && partes[1]) {
     const instituicao = instituicoesDemo().find(function (item) { return String(item.id) === String(partes[1]) })
-    if (!instituicao) return { sucesso: false, mensagem: 'Instituição não encontrada.' }
+    if (!instituicao) return { sucesso: false, mensagem: t('api.instituicaoNaoEncontrada') }
     return {
       sucesso: true,
       mensagem: 'Instituição demonstrada com sucesso.',

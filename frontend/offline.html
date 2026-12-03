@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#143f8f">
-  <meta name="description" content="Você está sem conexão. Algumas páginas já visitadas podem continuar disponíveis offline.">
+  <meta name="description" content="Você está sem conexão. Algumas páginas já visitadas podem continuar disponíveis offline." data-i18n-content="meta.offline.descricao">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/estilo.css">
-  <title>Offline — Ingresso Universitário</title>
+  <title data-i18n="meta.offline.titulo">Offline — Ingresso Universitário</title>
 </head>
 <body>
   <main class="app-main">
@@ -18,11 +18,13 @@
         <span class="brand-mark" style="display:inline-flex;width:3rem;height:3rem;align-items:center;justify-content:center;border-radius:.9rem;background:var(--primary);color:var(--on-primary)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
         </span>
-        <h1 style="font-size:1.6rem;margin:1rem 0 .5rem">Você está offline</h1>
-        <p style="color:var(--text-muted);line-height:1.6">Não foi possível carregar esta página agora. Conecte-se à internet para atualizar os dados ou volte ao início para continuar com o conteúdo já salvo.</p>
-        <p style="margin-top:1.5rem"><a class="btn btn-primary" href="./">Voltar ao início</a></p>
+        <h1 style="font-size:1.6rem;margin:1rem 0 .5rem" data-i18n="offline.titulo">Você está offline</h1>
+        <p style="color:var(--text-muted);line-height:1.6" data-i18n="offline.mensagem">Não foi possível carregar esta página agora. Conecte-se à internet para atualizar os dados ou volte ao início para continuar com o conteúdo já salvo.</p>
+        <p style="margin-top:1.5rem"><a class="btn btn-primary" href="./" data-i18n="offline.voltar">Voltar ao início</a></p>
       </section>
     </div>
   </main>
+  <script src="js/traducoes.js?v=4"></script>
+  <script src="js/i18n.js?v=4"></script>
 </body>
 </html>

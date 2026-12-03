@@ -46,20 +46,20 @@
   <main id="viewPublica" class="app-main" role="tabpanel" aria-labelledby="abaPublica">
     <div class="app-container-wide">
 
-      <div class="segmented" role="tablist" aria-label="Visualizações disponíveis">
+      <div class="segmented" role="tablist" aria-label="Visualizações disponíveis" data-i18n-aria-label="comum.visualizacoes">
         <button type="button" id="abaPublica" role="tab" aria-selected="true" aria-controls="viewPublica" tabindex="0">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          Busca pública
+          <span data-i18n="nav.buscaPublica">Busca pública</span>
         </button>
         <button type="button" id="abaAdmin" role="tab" aria-selected="false" aria-controls="viewAdmin" tabindex="-1" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-          Painel administrativo
+          <span data-i18n="nav.painelAdmin">Painel administrativo</span>
         </button>
       </div>
 
       <section class="hero" aria-labelledby="tituloHero">
         <div class="app-card hero-copy">
-          <span class="eyebrow">Guia universitário 2026</span>
+          <span class="eyebrow" data-i18n="hero.eyebrow">Guia universitário 2026</span>
           <h1 id="tituloHero">
             <span data-i18n="hero.tituloInicio">Escolha com segurança a sua</span>
             <span data-i18n="hero.tituloDestaque">universidade</span>
@@ -70,26 +70,26 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#formBusca">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-              Começar busca
+              <span data-i18n="hero.comecarBusca">Começar busca</span>
             </a>
             <a class="btn btn-outline" href="paginas/favoritos.html">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              Ver favoritos
+              <span data-i18n="hero.verFavoritos">Ver favoritos</span>
             </a>
           </div>
         </div>
 
-        <div class="hero-lateral" aria-label="Resumo dos dados" data-i18n-aria-label="hero.pilaresAria">
+        <div class="hero-lateral" aria-label="Resumo dos dados" data-i18n-aria-label="hero.resumoDados">
           <div class="app-card mini-stat">
-            <div><strong>4</strong><span>eixos de análise</span></div>
+            <div><strong>4</strong><span data-i18n="hero.eixos">eixos de análise</span></div>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15v4M10 11v8M16 7v12M22 4v16"/></svg>
           </div>
           <div class="app-card mini-stat">
-            <div><strong>3</strong><span>idiomas disponíveis</span></div>
+            <div><strong>3</strong><span data-i18n="hero.idiomas">idiomas disponíveis</span></div>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
           </div>
           <div class="app-card mini-stat">
-            <div><strong>24/7</strong><span>dados atualizados</span></div>
+            <div><strong>24/7</strong><span data-i18n="hero.dadosAtualizados">dados atualizados</span></div>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           </div>
         </div>
@@ -101,7 +101,7 @@
           <div>
             <h3 data-i18n="hero.notasTitulo">Notas de corte</h3>
             <p data-i18n="hero.notasDescricao">SiSU e ProUni por chamada</p>
-            <span class="bento-seta">Explorar →</span>
+            <span class="bento-seta" data-i18n="comum.explorar">Explorar →</span>
           </div>
         </a>
         <a class="bento-item" href="paginas/detalhes.html" data-track-event="custos-cidade">
@@ -109,7 +109,7 @@
           <div>
             <h3 data-i18n="hero.custosTitulo">Custos da cidade</h3>
             <p data-i18n="hero.custosDescricao">Moradia, alimentação e transporte</p>
-            <span class="bento-seta">Explorar →</span>
+            <span class="bento-seta" data-i18n="comum.explorar">Explorar →</span>
           </div>
         </a>
         <a class="bento-item" href="paginas/detalhes.html" data-track-event="bolsas-auxilios">
@@ -117,7 +117,7 @@
           <div>
             <h3 data-i18n="hero.bolsasTitulo">Bolsas e auxílios</h3>
             <p data-i18n="hero.bolsasDescricao">Permanência, bolsas e apoio</p>
-            <span class="bento-seta">Explorar →</span>
+            <span class="bento-seta" data-i18n="comum.explorar">Explorar →</span>
           </div>
         </a>
         <a class="bento-item" href="paginas/detalhes.html" data-track-event="mercado-estagios">
@@ -125,16 +125,16 @@
           <div>
             <h3 data-i18n="hero.mercadoTitulo">Mercado e estágios</h3>
             <p data-i18n="hero.mercadoDescricao">Demanda na região e salários</p>
-            <span class="bento-seta">Explorar →</span>
+            <span class="bento-seta" data-i18n="comum.explorar">Explorar →</span>
           </div>
         </a>
       </section>
 
       <section class="section-heading">
         <div>
-          <span class="eyebrow">Busca inteligente</span>
-          <h2>Encontre o curso ideal</h2>
-          <p>Filtre por nome, estado e categoria em instituições públicas.</p>
+          <span class="eyebrow" data-i18n="busca.eyebrow">Busca inteligente</span>
+          <h2 data-i18n="busca.tituloIdeal">Encontre o curso ideal</h2>
+          <p data-i18n="busca.descricao">Filtre por nome, estado e categoria em instituições públicas.</p>
         </div>
       </section>
 
@@ -144,7 +144,7 @@
           <div style="position:relative">
             <input type="search" id="filtroNome" name="nome" placeholder="Ex.: Ciência da Computação, UFMT..." autocomplete="off" data-i18n-placeholder="filtros.nomePlaceholder"
               aria-autocomplete="list" aria-controls="areaSugestoes" aria-expanded="false">
-            <div id="areaSugestoes" hidden role="listbox" aria-label="Sugestões de cursos"></div>
+            <div id="areaSugestoes" hidden role="listbox" aria-label="Sugestões de cursos" data-i18n-aria-label="filtros.sugestoesAria"></div>
           </div>
         </div>
         <div class="campo">
@@ -204,128 +204,128 @@
 
   <section id="viewAdmin" class="app-main" role="tabpanel" aria-labelledby="abaAdmin" hidden>
     <div class="app-container-wide">
-      <div class="segmented" role="tablist" aria-label="Visualizações disponíveis">
+      <div class="segmented" role="tablist" aria-label="Visualizações disponíveis" data-i18n-aria-label="comum.visualizacoes">
         <button type="button" role="tab" aria-selected="false" tabindex="-1" disabled aria-controls="viewPublica">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          Busca pública
+          <span data-i18n="nav.buscaPublica">Busca pública</span>
         </button>
         <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="viewAdmin">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-          Painel administrativo
+          <span data-i18n="nav.painelAdmin">Painel administrativo</span>
         </button>
       </div>
 
       <div class="admin-intro app-card">
         <div>
-          <span class="eyebrow">Acesso restrito</span>
-          <h2>Painel de acompanhamento</h2>
-          <p id="adminSaudacao">Dados de navegação, buscas e interações em tempo real.</p>
+          <span class="eyebrow" data-i18n="admin.acessoRestrito">Acesso restrito</span>
+          <h2 data-i18n="admin.tituloPainel">Painel de acompanhamento</h2>
+          <p id="adminSaudacao" data-i18n="admin.saudacaoPadrao">Dados de navegação, buscas e interações em tempo real.</p>
         </div>
         <div class="admin-actions">
           <button type="button" id="btnAtualizarAdmin" class="btn btn-outline">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
-            Atualizar
+            <span data-i18n="admin.atualizar">Atualizar</span>
           </button>
-          <button type="button" id="btnLogoutAdmin" class="btn btn-quiet">Sair</button>
+          <button type="button" id="btnLogoutAdmin" class="btn btn-quiet" data-i18n="admin.sair">Sair</button>
         </div>
       </div>
 
       <div class="admin-toolbar">
         <div class="campo">
-          <label for="selectPeriodo">Período do dashboard</label>
+          <label for="selectPeriodo" data-i18n="admin.periodo">Período do dashboard</label>
           <select id="selectPeriodo">
-            <option value="7">Últimos 7 dias</option>
-            <option value="30" selected>Últimos 30 dias</option>
-            <option value="90">Últimos 90 dias</option>
+            <option value="7" data-i18n="admin.ultimos7">Últimos 7 dias</option>
+            <option value="30" selected data-i18n="admin.ultimos30">Últimos 30 dias</option>
+            <option value="90" data-i18n="admin.ultimos90">Últimos 90 dias</option>
           </select>
         </div>
         <div class="campo">
-          <label for="filtroRotaAdmin">Filtrar acessos por rota</label>
-          <select id="filtroRotaAdmin"><option value="">Todas as rotas</option></select>
+          <label for="filtroRotaAdmin" data-i18n="admin.filtrarRota">Filtrar acessos por rota</label>
+          <select id="filtroRotaAdmin"><option value="" data-i18n="admin.todasRotas">Todas as rotas</option></select>
         </div>
-        <button type="button" id="btnFiltrarAcessos" class="btn btn-outline">Aplicar filtro</button>
-        <span id="adminAtualizadoEm" class="badge" aria-live="polite">Aguardando dados</span>
+        <button type="button" id="btnFiltrarAcessos" class="btn btn-outline" data-i18n="admin.aplicarFiltro">Aplicar filtro</button>
+        <span id="adminAtualizadoEm" class="badge" aria-live="polite" data-i18n="admin.aguardandoDados">Aguardando dados</span>
       </div>
 
-      <div id="adminCarregando" class="app-card admin-vazio" hidden>Carregando dados administrativos...</div>
+      <div id="adminCarregando" class="app-card admin-vazio" hidden data-i18n="admin.carregando">Carregando dados administrativos...</div>
 
       <div id="adminConteudo" aria-live="polite">
         <div class="admin-grid">
           <div class="kpi-grid">
-            <article class="app-card kpi-card"><span>Hoje</span><strong id="kpiHoje">—</strong><small>acessos no dia</small></article>
-            <article class="app-card kpi-card"><span>7 dias</span><strong id="kpi7">—</strong><small>acessos na semana</small></article>
-            <article class="app-card kpi-card"><span id="kpi30Rotulo">30 dias</span><strong id="kpi30">—</strong><small>acessos no período</small></article>
-            <article class="app-card kpi-card"><span>Total</span><strong id="kpiTotal">—</strong><small>registros salvos</small></article>
+            <article class="app-card kpi-card"><span data-i18n="admin.kpiHoje">Hoje</span><strong id="kpiHoje">—</strong><small data-i18n="admin.kpiHojeDesc">acessos no dia</small></article>
+            <article class="app-card kpi-card"><span data-i18n="admin.kpi7">7 dias</span><strong id="kpi7">—</strong><small data-i18n="admin.kpi7Desc">acessos na semana</small></article>
+            <article class="app-card kpi-card"><span id="kpi30Rotulo" data-i18n="admin.kpi30">30 dias</span><strong id="kpi30">—</strong><small data-i18n="admin.kpi30Desc">acessos no período</small></article>
+            <article class="app-card kpi-card"><span data-i18n="admin.kpiTotal">Total</span><strong id="kpiTotal">—</strong><small data-i18n="admin.kpiTotalDesc">registros salvos</small></article>
           </div>
 
           <article class="app-card admin-card chart-card">
-            <h3>Evolução de acessos</h3>
-            <p class="card-subtitulo">Passe o mouse ou use o teclado nos pontos para ver Detalhes.</p>
-            <div id="graficoAcessos" aria-label="Gráfico de acessos por dia"></div>
+            <h3 data-i18n="admin.evolucao">Evolução de acessos</h3>
+            <p class="card-subtitulo" data-i18n="admin.evolucaoDesc">Passe o mouse ou use o teclado nos pontos para ver Detalhes.</p>
+            <div id="graficoAcessos" aria-label="Gráfico de acessos por dia" data-i18n-aria-label="admin.graficoAria"></div>
           </article>
 
           <article class="app-card admin-card ranking-card">
-            <h3>Ranking de páginas</h3>
-            <p class="card-subtitulo">Rotas mais acessadas no período.</p>
+            <h3 data-i18n="admin.ranking">Ranking de páginas</h3>
+            <p class="card-subtitulo" data-i18n="admin.rankingDesc">Rotas mais acessadas no período.</p>
             <div id="rankingBarras" class="barras"></div>
           </article>
 
           <article class="app-card admin-card distribuicao-card">
-            <h3>Dispositivos</h3>
-            <p class="card-subtitulo">Perfil de acesso dos visitantes.</p>
+            <h3 data-i18n="admin.dispositivos">Dispositivos</h3>
+            <p class="card-subtitulo" data-i18n="admin.dispositivosDesc">Perfil de acesso dos visitantes.</p>
             <div id="distDispositivos" class="barras"></div>
           </article>
 
           <article class="app-card admin-card distribuicao-card">
-            <h3>Navegadores e sistemas</h3>
-            <p class="card-subtitulo">Distribuição por cliente e sistema operacional.</p>
+            <h3 data-i18n="admin.navegadores">Navegadores e sistemas</h3>
+            <p class="card-subtitulo" data-i18n="admin.navegadoresDesc">Distribuição por cliente e sistema operacional.</p>
             <div id="distNavegadores" class="barras"></div>
             <div id="distSistemas" class="barras" style="margin-top:1rem"></div>
           </article>
 
           <article class="app-card admin-card acessos-card">
-            <h3>Acessos recentes</h3>
-            <p class="card-subtitulo">Clique nos cabeçalhos para ordenar. Dados anonimizados.</p>
+            <h3 data-i18n="admin.acessosRecentes">Acessos recentes</h3>
+            <p class="card-subtitulo" data-i18n="admin.acessosRecentesDesc">Clique nos cabeçalhos para ordenar. Dados anonimizados.</p>
             <div class="tabela-wrap">
               <table class="tabela">
                 <thead>
                   <tr>
-                    <th scope="col"><button type="button" data-ordem="criado_em">Data/hora <span aria-hidden="true">↕</span></button></th>
-                    <th scope="col"><button type="button" data-ordem="rota">Rota <span aria-hidden="true">↕</span></button></th>
-                    <th scope="col"><button type="button" data-ordem="dispositivo">Dispositivo <span aria-hidden="true">↕</span></button></th>
-                    <th scope="col"><button type="button" data-ordem="navegador">Navegador <span aria-hidden="true">↕</span></button></th>
-                    <th scope="col"><button type="button" data-ordem="status">Status <span aria-hidden="true">↕</span></button></th>
-                    <th scope="col"><button type="button" data-ordem="area">Área <span aria-hidden="true">↕</span></button></th>
-                    <th scope="col">Detalhes</th>
+                    <th scope="col"><button type="button" data-ordem="criado_em"><span data-i18n="admin.colunaDataHora">Data/hora</span> <span class="seta" aria-hidden="true">↕</span></button></th>
+                    <th scope="col"><button type="button" data-ordem="rota"><span data-i18n="admin.colunaRota">Rota</span> <span class="seta" aria-hidden="true">↕</span></button></th>
+                    <th scope="col"><button type="button" data-ordem="dispositivo"><span data-i18n="admin.colunaDispositivo">Dispositivo</span> <span class="seta" aria-hidden="true">↕</span></button></th>
+                    <th scope="col"><button type="button" data-ordem="navegador"><span data-i18n="admin.colunaNavegador">Navegador</span> <span class="seta" aria-hidden="true">↕</span></button></th>
+                    <th scope="col"><button type="button" data-ordem="status"><span data-i18n="admin.colunaStatus">Status</span> <span class="seta" aria-hidden="true">↕</span></button></th>
+                    <th scope="col"><button type="button" data-ordem="area"><span data-i18n="admin.colunaArea">Área</span> <span class="seta" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" data-i18n="admin.colunaDetalhes">Detalhes</th>
                   </tr>
                 </thead>
-                <tbody id="tabelaAcessosCorpo"><tr><td colspan="7" class="admin-vazio">Carregando...</td></tr></tbody>
+                <tbody id="tabelaAcessosCorpo"><tr><td colspan="7" class="admin-vazio" data-i18n="admin.carregandoCurto">Carregando...</td></tr></tbody>
               </table>
             </div>
             <div class="paginacao">
               <span id="paginaInfo">—</span>
               <div class="paginacao-acoes">
-                <button type="button" id="btnPaginaAnterior" class="btn btn-quiet btn-sm">Anterior</button>
-                <button type="button" id="btnPaginaProxima" class="btn btn-quiet btn-sm">Próxima</button>
+                <button type="button" id="btnPaginaAnterior" class="btn btn-quiet btn-sm" data-i18n="admin.anterior">Anterior</button>
+                <button type="button" id="btnPaginaProxima" class="btn btn-quiet btn-sm" data-i18n="admin.proxima">Próxima</button>
               </div>
             </div>
           </article>
         </div>
 
         <div class="section-heading">
-          <div><h2>Relatórios</h2><p>Gere, exporte e acompanhe o histórico de relatórios de acesso.</p></div>
+          <div><h2 data-i18n="admin.relatorios">Relatórios</h2><p data-i18n="admin.relatoriosDesc">Gere, exporte e acompanhe o histórico de relatórios de acesso.</p></div>
         </div>
 
         <div class="reports-grid">
           <article class="app-card admin-card">
-            <h3>Gerar novo relatório</h3>
-            <p class="card-subtitulo">Escolha o período, a rota e o formato de exportação.</p>
+            <h3 data-i18n="admin.gerarNovo">Gerar novo relatório</h3>
+            <p class="card-subtitulo" data-i18n="admin.gerarNovoDesc">Escolha o período, a rota e o formato de exportação.</p>
             <form id="formRelatorio" class="reports-form">
-              <div class="campo"><label for="relatorioNome">Nome</label><input id="relatorioNome" name="nome" maxlength="80" placeholder="Ex.: Acessos de novembro"></div>
-              <div class="campo"><label for="relatorioInicio">De</label><input id="relatorioInicio" name="inicio" type="date" required></div>
-              <div class="campo"><label for="relatorioFim">Até</label><input id="relatorioFim" name="fim" type="date" required></div>
-              <div class="campo"><label for="relatorioRota">Rota</label><select id="relatorioRota" name="rota"><option value="">Todas as rotas</option></select></div>
-              <div class="campo"><span class="campo-label">Formato</span>
+              <div class="campo"><label for="relatorioNome" data-i18n="admin.nome">Nome</label><input id="relatorioNome" name="nome" maxlength="80" placeholder="Ex.: Acessos de novembro" data-i18n-placeholder="admin.placeholderRelatorio"></div>
+              <div class="campo"><label for="relatorioInicio" data-i18n="admin.de">De</label><input id="relatorioInicio" name="inicio" type="date" required></div>
+              <div class="campo"><label for="relatorioFim" data-i18n="admin.ate">Até</label><input id="relatorioFim" name="fim" type="date" required></div>
+              <div class="campo"><label for="relatorioRota" data-i18n="admin.rota">Rota</label><select id="relatorioRota" name="rota"><option value="" data-i18n="admin.todasRotas">Todas as rotas</option></select></div>
+              <div class="campo"><span class="campo-label" data-i18n="admin.formato">Formato</span>
                 <div class="formato-opcoes">
                   <label><input type="radio" name="formato" value="csv"> CSV</label>
                   <label><input type="radio" name="formato" value="json" checked> JSON</label>
@@ -333,14 +333,14 @@
                 </div>
               </div>
               <p id="relatorioErro" class="campo-erro" role="alert" hidden></p>
-              <button type="submit" id="btnGerarRelatorio" class="btn btn-primary">Gerar relatório</button>
+              <button type="submit" id="btnGerarRelatorio" class="btn btn-primary" data-i18n="admin.gerarRelatorio">Gerar relatório</button>
             </form>
           </article>
 
           <article class="app-card admin-card">
-            <h3>Histórico</h3>
-            <p class="card-subtitulo">Relatórios gerados pela área administrativa.</p>
-            <div id="historicoRelatorios" class="historico-lista" aria-live="polite"><p class="admin-vazio">Carregando...</p></div>
+            <h3 data-i18n="admin.historico">Histórico</h3>
+            <p class="card-subtitulo" data-i18n="admin.historicoDesc">Relatórios gerados pela área administrativa.</p>
+            <div id="historicoRelatorios" class="historico-lista" aria-live="polite"><p class="admin-vazio" data-i18n="admin.carregandoCurto">Carregando...</p></div>
             <div id="detalheRelatorio" class="detalhe-relatorio" hidden></div>
           </article>
         </div>
@@ -355,24 +355,24 @@
 
   <div id="modalAdmin" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tituloModalAdmin" aria-describedby="descricaoModalAdmin" hidden>
     <div class="modal-card">
-      <button type="button" id="btnFecharModal" class="icon-btn modal-close" aria-label="Fechar login">
+      <button type="button" id="btnFecharModal" class="icon-btn modal-close" aria-label="Fechar login" data-i18n-aria-label="admin.fecharLogin">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <div class="modal-header">
         <span class="modal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <h2 id="tituloModalAdmin">Acesso administrativo</h2>
-        <p id="descricaoModalAdmin">Entre com uma conta autorizada para acompanhar métricas e gerar relatórios.</p>
+        <h2 id="tituloModalAdmin" data-i18n="admin.acessoAdministrativo">Acesso administrativo</h2>
+        <p id="descricaoModalAdmin" data-i18n="admin.acessoAdminDesc">Entre com uma conta autorizada para acompanhar métricas e gerar relatórios.</p>
       </div>
       <form id="formLoginAdmin" class="modal-form" novalidate>
         <div class="campo">
-          <label for="loginAdminEmail">E-mail</label>
-          <input id="loginAdminEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="admin@exemplo.local" required aria-describedby="loginAdminErro">
+          <label for="loginAdminEmail" data-i18n="admin.email">E-mail</label>
+          <input id="loginAdminEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="admin@exemplo.local" data-i18n-placeholder="admin.emailPlaceholder" required aria-describedby="loginAdminErro">
         </div>
         <div class="campo">
-          <label for="loginAdminSenha">Senha</label>
+          <label for="loginAdminSenha" data-i18n="admin.senha">Senha</label>
           <div class="senha-wrap">
-            <input id="loginAdminSenha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required aria-describedby="loginAdminErro">
-            <button type="button" id="btnMostrarSenha" aria-label="Mostrar senha" aria-pressed="false">
+            <input id="loginAdminSenha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" data-i18n-placeholder="admin.senhaPlaceholder" required aria-describedby="loginAdminErro">
+            <button type="button" id="btnMostrarSenha" aria-label="Mostrar senha" data-i18n-aria-label="admin.mostrarSenha" aria-pressed="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
             </button>
           </div>
@@ -380,11 +380,11 @@
         <p id="loginAdminErro" class="mensagem-erro" role="alert" hidden></p>
         <div class="modal-aviso">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>
-          <span>A sessão é protegida por cookie HttpOnly, CSRF e limite de tentativas. Nunca compartilhe suas credenciais.</span>
+          <span data-i18n="admin.avisoSessao">A sessão é protegida por cookie HttpOnly, CSRF e limite de tentativas. Nunca compartilhe suas credenciais.</span>
         </div>
         <div class="modal-actions">
-          <button type="button" id="btnCancelarLogin" class="btn btn-quiet">Cancelar</button>
-          <button type="submit" id="btnLoginAdmin" class="btn btn-primary">Entrar</button>
+          <button type="button" id="btnCancelarLogin" class="btn btn-quiet" data-i18n="admin.cancelar">Cancelar</button>
+          <button type="submit" id="btnLoginAdmin" class="btn btn-primary" data-i18n="admin.entrar">Entrar</button>
         </div>
       </form>
     </div>
@@ -393,15 +393,15 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>
-  <script src="js/traducoes.js?v=3"></script>
-  <script src="js/i18n.js?v=3"></script>
-  <script src="js/seletor-idioma.js?v=3"></script>
-  <script src="js/util.js?v=4"></script>
+  <script src="js/traducoes.js?v=4"></script>
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/seletor-idioma.js?v=4"></script>
+  <script src="js/util.js?v=5"></script>
   <script src="js/api.js?v=3"></script>
   <script src="js/dadosDemo.js?v=2"></script>
-  <script src="js/componentes.js?v=4"></script>
-  <script src="js/favoritos.js?v=3"></script>
-  <script src="js/admin-integrado.js?v=1"></script>
-  <script src="js/busca.js?v=4"></script>
+  <script src="js/componentes.js?v=5"></script>
+  <script src="js/favoritos.js?v=5"></script>
+  <script src="js/admin-integrado.js?v=2"></script>
+  <script src="js/busca.js?v=5"></script>
 </body>
 </html>

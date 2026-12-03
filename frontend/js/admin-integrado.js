@@ -40,12 +40,12 @@ function adminEsc(valor) {
 }
 
 function adminNumero(valor) {
-  return new Intl.NumberFormat('pt-BR').format(Number(valor) || 0)
+  return new Intl.NumberFormat(obterLocale()).format(Number(valor) || 0)
 }
 
 function adminDataHora(valor) {
   if (!valor) return '\u2014'
-  return new Intl.DateTimeFormat('pt-BR', {
+  return new Intl.DateTimeFormat(obterLocale(), {
     timeZone: 'America/Sao_Paulo',
     day: '2-digit',
     month: '2-digit',
@@ -131,7 +131,7 @@ async function adminRequisicao(caminho, opcoes) {
 
   if (!resposta.ok) {
     if (resposta.status === 401 && !config.silent401 && estadoAdmin.autenticado) adminEncerrarSessao(false)
-    const falha = new Error(dados.mensagem || 'Não foi possível concluir a solicitação.')
+    const falha = new Error(dados.mensagem || t('api.falha'))
     falha.status = resposta.status
     throw falha
   }
@@ -162,7 +162,7 @@ function adminAplicarSessao(dados) {
   estadoAdmin.autenticado = true
   estadoAdmin.usuario = dados.usuario || null
   adminSalvarCsrf(dados.csrfToken)
-  adminDefinirTexto('adminSaudacao', 'Olá, ' + (estadoAdmin.usuario?.nome || 'administrador') + '. Dados de navegação, buscas e interações em tempo real.')
+  adminDefinirTexto('adminSaudacao', t('admin.saudacaoUsuario', { nome: estadoAdmin.usuario?.nome || t('admin.administrador') }))
   const aba = adminSel('#abaAdmin')
   if (aba) aba.hidden = false
 }
@@ -175,7 +175,7 @@ function adminEncerrarSessao(notificar) {
   const aba = adminSel('#abaAdmin')
   if (aba) aba.hidden = true
   adminAlternarAba('publica')
-  if (notificar) toast('Sessão administrativa encerrada.', 'info')
+  if (notificar) toast(t('admin.sessaoEncerrada'), 'info')
 }
 
 async function adminVerificarSessao() {
@@ -277,12 +277,12 @@ async function adminEntrar(evento) {
   const email = String(adminSel('#loginAdminEmail')?.value || '').trim()
   const senha = String(adminSel('#loginAdminSenha')?.value || '')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    adminMostrarErroLogin('Informe um e-mail válido.')
+    adminMostrarErroLogin(t('admin.erroEmail'))
     adminSel('#loginAdminEmail')?.focus()
     return
   }
   if (!senha) {
-    adminMostrarErroLogin('Informe a senha administrativa.')
+    adminMostrarErroLogin(t('admin.erroSenha'))
     adminSel('#loginAdminSenha')?.focus()
     return
   }
@@ -300,9 +300,9 @@ async function adminEntrar(evento) {
     adminFecharModal()
     adminAlternarAba('admin')
     await adminCarregarPainel(true)
-    toast('Acesso administrativo liberado.', 'sucesso')
+    toast(t('admin.acessoLiberado'), 'sucesso')
   } catch (erro) {
-    adminMostrarErroLogin(erro.message || 'Falha ao entrar. Verifique suas credenciais.')
+    adminMostrarErroLogin(erro.message || t('admin.erroLogin'))
   } finally {
     if (botao) botao.disabled = false
   }
@@ -339,13 +339,13 @@ function adminDefinirTema(tema) {
 
 function adminBarras(lista, limite) {
   const itens = (lista || []).slice(0, limite || 5)
-  if (!itens.length) return '<p class="admin-vazio">Sem dados no período.</p>'
+  if (!itens.length) return '<p class="admin-vazio">' + t('admin.semDados') + '</p>'
   const maximo = Math.max(1, ...itens.map(item => Number(item.total) || 0))
   return itens.map(item => {
     const total = Number(item.total) || 0
     const largura = Math.max(2, (total / maximo) * 100)
     return '<div class="barra-item">' +
-      '<div class="barra-item-topo"><span>' + adminEsc(item.nome || item.rotulo || item.rota || 'Outro') + '</span><strong>' + adminNumero(total) + (item.percentual != null ? ' · ' + item.percentual + '%' : '') + '</strong></div>' +
+      '<div class="barra-item-topo"><span>' + adminEsc(item.nome || item.rotulo || item.rota || t('admin.outro')) + '</span><strong>' + adminNumero(total) + (item.percentual != null ? ' · ' + item.percentual + '%' : '') + '</strong></div>' +
       '<div class="barra-trilha"><div class="barra-preenchimento" style="width:' + largura.toFixed(1) + '%"></div></div>' +
       '</div>'
   }).join('')
@@ -355,7 +355,7 @@ function adminGrafico(serie, inicio, fim) {
   const mapa = new Map((serie || []).map(item => [item.dia, Number(item.total) || 0]))
   const dias = []
   for (let dia = inicio; dia <= fim; dia = adminSomarDias(dia, 1)) dias.push(dia)
-  if (!dias.length) return '<p class="admin-vazio">Sem dados no período.</p>'
+  if (!dias.length) return '<p class="admin-vazio">' + t('admin.semDados') + '</p>'
 
   const largura = 720
   const altura = 230
@@ -387,10 +387,10 @@ function adminGrafico(serie, inicio, fim) {
   }).join('')
 
   const circulos = pontos.map(ponto =>
-    '<circle class="ponto" cx="' + ponto.x.toFixed(1) + '" cy="' + ponto.y.toFixed(1) + '" r="4" tabindex="0" role="img" aria-label="' + adminEsc(ponto.dia) + ': ' + adminNumero(ponto.total) + ' acessos"><title>' + adminEsc(ponto.dia) + ' — ' + adminNumero(ponto.total) + ' acessos</title></circle>'
+    '<circle class="ponto" cx="' + ponto.x.toFixed(1) + '" cy="' + ponto.y.toFixed(1) + '" r="4" tabindex="0" role="img" aria-label="' + adminEsc(ponto.dia) + ': ' + adminNumero(ponto.total) + ' ' + adminEsc(t('admin.acessos')) + '"><title>' + adminEsc(ponto.dia) + ' — ' + adminNumero(ponto.total) + ' ' + adminEsc(t('admin.acessos')) + '</title></circle>'
   ).join('')
 
-  return '<svg class="grafico-linha" viewBox="0 0 ' + largura + ' ' + altura + '" role="img" aria-label="Acessos diários de ' + adminEsc(inicio) + ' a ' + adminEsc(fim) + '">' +
+  return '<svg class="grafico-linha" viewBox="0 0 ' + largura + ' ' + altura + '" role="img" aria-label="' + escapeHTML(t('admin.acessosDiarios', { inicio: inicio, fim: fim })) + '">' +
     grades + '<path class="area" d="' + area + '"></path><path class="linha" d="' + linha + '"></path>' + rotulosX + circulos + '</svg>'
 }
 
@@ -404,8 +404,8 @@ function adminRenderizarDashboard(dados) {
 
   const variacao = periodo.variacao
   const rotulo = variacao == null
-    ? estadoAdmin.periodo + ' dias'
-    : estadoAdmin.periodo + ' dias · ' + (variacao > 0 ? '+' : '') + variacao + '%'
+    ? t('admin.periodoDias', { dias: estadoAdmin.periodo })
+    : t('admin.periodoDias', { dias: estadoAdmin.periodo }) + ' · ' + (variacao > 0 ? '+' : '') + variacao + '%'
   adminDefinirTexto('kpi30Rotulo', rotulo)
 
   const contador = adminSel('#graficoAcessos')
@@ -423,7 +423,7 @@ function adminRenderizarDashboard(dados) {
   const sistemas = adminSel('#distSistemas')
   if (sistemas) sistemas.innerHTML = adminBarras(dados.sistemas, 5)
 
-  adminDefinirTexto('adminAtualizadoEm', 'Atualizado ' + adminDataHora(dados.atualizadoEm))
+  adminDefinirTexto('adminAtualizadoEm', t('admin.atualizadoEm', { valor: adminDataHora(dados.atualizadoEm) }))
 }
 
 function adminParametrosPeriodo() {
@@ -438,7 +438,7 @@ function adminRenderizarAcessos(resultado) {
   const itens = resultado.dados || []
 
   if (!itens.length) {
-    corpo.innerHTML = '<tr><td colspan="7" class="admin-vazio">Nenhum acesso encontrado para este filtro.</td></tr>'
+    corpo.innerHTML = '<tr><td colspan="7" class="admin-vazio">' + t('admin.nenhumAcesso') + '</td></tr>'
   } else {
     corpo.innerHTML = itens.map(item =>
       '<tr>' +
@@ -453,7 +453,7 @@ function adminRenderizarAcessos(resultado) {
     ).join('')
   }
 
-  adminDefinirTexto('paginaInfo', 'Página ' + resultado.pagina + ' de ' + resultado.paginas + ' · ' + adminNumero(resultado.total) + ' registros')
+  adminDefinirTexto('paginaInfo', t('admin.paginaInfo', { pagina: resultado.pagina, paginas: resultado.paginas, total: adminNumero(resultado.total) }))
   const anterior = adminSel('#btnPaginaAnterior')
   const proxima = adminSel('#btnPaginaProxima')
   if (anterior) anterior.disabled = resultado.pagina <= 1
@@ -461,7 +461,7 @@ function adminRenderizarAcessos(resultado) {
 
   adminSelTodos('[data-ordem]').forEach(botao => {
     const chave = botao.getAttribute('data-ordem')
-    const seta = adminSel('span', botao)
+    const seta = adminSel('.seta', botao)
     if (seta) seta.textContent = chave === estadoAdmin.ordem ? (estadoAdmin.direcao === 'asc' ? '↑' : '↓') : '↕'
     const th = botao.closest('th')
     if (th) th.setAttribute('aria-sort', chave === estadoAdmin.ordem ? (estadoAdmin.direcao === 'asc' ? 'ascending' : 'descending') : 'none')
@@ -484,7 +484,7 @@ async function adminCarregarAcessos() {
     const resposta = await adminRequisicao('/acessos?' + params.toString())
     adminRenderizarAcessos(resposta.dados)
   } catch (erro) {
-    if (erro.status !== 401) toast('Não foi possível carregar os acessos.', 'erro')
+    if (erro.status !== 401) toast(t('admin.erroAcessos'), 'erro')
   }
 }
 
@@ -493,7 +493,7 @@ function adminPopularRotas(rotas) {
   const destinos = [adminSel('#filtroRotaAdmin'), adminSel('#relatorioRota')].filter(Boolean)
   destinos.forEach(destino => {
     const atual = destino.value
-    destino.innerHTML = '<option value="">Todas as rotas</option>' + lista.map(item =>
+    destino.innerHTML = '<option value="">' + escapeHTML(t('admin.todasRotas')) + '</option>' + lista.map(item =>
       '<option value="' + adminEsc(item.rota) + '">' + adminEsc(item.rota) + ' (' + adminNumero(item.total) + ')</option>'
     ).join('')
     destino.value = destino.id === 'filtroRotaAdmin' ? estadoAdmin.rota : atual
@@ -526,7 +526,7 @@ async function adminCarregarPainel(forcar) {
     await Promise.all([adminCarregarAcessos(), adminCarregarHistorico()])
     estadoAdmin.ultimaCarga = Date.now()
   } catch (erro) {
-    if (erro.status !== 401) toast('Não foi possível carregar o painel administrativo.', 'erro')
+    if (erro.status !== 401) toast(t('admin.erroPainel'), 'erro')
   } finally {
     estadoAdmin.carregando = false
     if (carregando) carregando.hidden = true
@@ -537,20 +537,20 @@ function adminRenderizarHistorico(lista) {
   const area = adminSel('#historicoRelatorios')
   if (!area) return
   if (!lista.length) {
-    area.innerHTML = '<p class="admin-vazio">Nenhum relatório gerado ainda.</p>'
+    area.innerHTML = '<p class="admin-vazio">' + t('admin.nenhumRelatorio') + '</p>'
     return
   }
 
   area.innerHTML = lista.map(item =>
     '<div class="report-item">' +
     '<div style="min-width:0"><strong>' + adminEsc(item.nome) + '</strong>' +
-    '<small>' + adminEsc(String(item.formato).toUpperCase()) + ' · ' + adminNumero(item.total_registros) + ' registros · ' + adminEsc(adminDataHora(item.criado_em)) + '</small></div>' +
+    '<small>' + adminEsc(String(item.formato).toUpperCase()) + ' · ' + adminNumero(item.total_registros) + ' ' + t('admin.registros') + ' · ' + adminEsc(adminDataHora(item.criado_em)) + '</small></div>' +
     '<div class="report-item-acoes">' +
-    '<button type="button" class="btn btn-quiet btn-sm" data-relatorio="' + item.id + '" data-acao="ver">Ver</button>' +
+    '<button type="button" class="btn btn-quiet btn-sm" data-relatorio="' + item.id + '" data-acao="ver">' + t('admin.ver') + '</button>' +
     '<button type="button" class="btn btn-outline btn-sm" data-relatorio="' + item.id + '" data-acao="csv">CSV</button>' +
     '<button type="button" class="btn btn-outline btn-sm" data-relatorio="' + item.id + '" data-acao="json">JSON</button>' +
     '<button type="button" class="btn btn-outline btn-sm" data-relatorio="' + item.id + '" data-acao="pdf">PDF</button>' +
-    '<button type="button" class="btn btn-danger btn-sm" data-relatorio="' + item.id + '" data-acao="excluir" aria-label="Excluir ' + adminEsc(item.nome) + '">Excluir</button>' +
+    '<button type="button" class="btn btn-danger btn-sm" data-relatorio="' + item.id + '" data-acao="excluir" aria-label="' + adminEsc(t('admin.excluirRelatorioAria', { nome: item.nome })) + '">' + t('admin.excluir') + '</button>' +
     '</div></div>'
   ).join('')
 }
@@ -561,7 +561,7 @@ async function adminCarregarHistorico() {
     const resposta = await adminRequisicao('/relatorios?limite=12')
     adminRenderizarHistorico(resposta.dados || [])
   } catch (erro) {
-    if (erro.status !== 401) toast('Não foi possível carregar o histórico.', 'erro')
+    if (erro.status !== 401) toast(t('admin.erroHistorico'), 'erro')
   }
 }
 
@@ -573,7 +573,7 @@ async function adminBaixarRelatorio(id, formato) {
       credentials: 'same-origin',
       cache: 'no-store'
     })
-    if (!resposta.ok) throw new Error('Falha ao baixar o relatório.')
+    if (!resposta.ok) throw new Error(t('admin.erroBaixar'))
     const blob = await resposta.blob()
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
@@ -584,7 +584,7 @@ async function adminBaixarRelatorio(id, formato) {
     link.remove()
     URL.revokeObjectURL(url)
   } catch (erro) {
-    toast(erro.message || 'Falha ao baixar o relatório.', 'erro')
+    toast(erro.message || t('admin.erroBaixar'), 'erro')
   }
 }
 
@@ -597,12 +597,12 @@ function adminRenderizarDetalhe(relatorio) {
 
   area.innerHTML = '<h4>' + adminEsc(relatorio.nome) + '</h4>' +
     '<div class="detalhe-linhas">' +
-    '<div class="detalhe-linha"><span>Período</span><strong>' + adminEsc(filtros.inicio || '\u2014') + ' a ' + adminEsc(filtros.fim || '\u2014') + '</strong></div>' +
-    '<div class="detalhe-linha"><span>Rota</span><strong>' + adminEsc(filtros.rota || 'Todas') + '</strong></div>' +
-    '<div class="detalhe-linha"><span>Registros</span><strong>' + adminNumero(relatorio.total_registros ?? (relatorio.dados || []).length) + '</strong></div>' +
+    '<div class="detalhe-linha"><span>' + t('admin.periodoLabel') + '</span><strong>' + adminEsc(filtros.inicio || '\u2014') + ' — ' + adminEsc(filtros.fim || '\u2014') + '</strong></div>' +
+    '<div class="detalhe-linha"><span>' + t('admin.rota') + '</span><strong>' + adminEsc(filtros.rota || t('admin.todas')) + '</strong></div>' +
+    '<div class="detalhe-linha"><span>' + t('admin.registros') + '</span><strong>' + adminNumero(relatorio.total_registros ?? (relatorio.dados || []).length) + '</strong></div>' +
     '</div>' +
-    (ranking.length ? '<p style="margin-top:.8rem"><strong>Top rotas:</strong> ' + ranking.map(item => adminEsc(item.rota) + ' (' + adminNumero(item.total) + ')').join(' · ') + '</p>' : '') +
-    (amostra.length ? '<p style="margin-top:.8rem"><strong>Amostra recente:</strong></p><div class="detalhe-linhas">' + amostra.map(item =>
+    (ranking.length ? '<p style="margin-top:.8rem"><strong>' + t('admin.topRotas') + '</strong> ' + ranking.map(item => adminEsc(item.rota) + ' (' + adminNumero(item.total) + ')').join(' · ') + '</p>' : '') +
+    (amostra.length ? '<p style="margin-top:.8rem"><strong>' + t('admin.amostraRecente') + '</strong></p><div class="detalhe-linhas">' + amostra.map(item =>
       '<div class="detalhe-linha"><span>' + adminEsc(item.rota) + '</span><strong>' + adminEsc(adminDataHora(item.criadoEm)) + '</strong></div>'
     ).join('') + '</div>' : '')
   area.hidden = false
@@ -622,11 +622,11 @@ async function adminGerarRelatorio(evento) {
   const inicio = adminSel('#relatorioInicio')?.value
   const fim = adminSel('#relatorioFim')?.value
   if (!inicio || !fim) {
-    adminMostrarErroRelatorio('Informe o período do relatório.')
+    adminMostrarErroRelatorio(t('admin.erroPeriodo'))
     return
   }
   if (inicio > fim) {
-    adminMostrarErroRelatorio('A data inicial deve ser menor ou igual à final.')
+    adminMostrarErroRelatorio(t('admin.erroDataInicial'))
     return
   }
 
@@ -643,10 +643,10 @@ async function adminGerarRelatorio(evento) {
         formato: adminSel('input[name="formato"]:checked')?.value || 'json'
       }
     })
-    toast(resposta.mensagem || 'Relatório gerado.', 'sucesso')
+    toast(resposta.mensagem || t('admin.relatorioGerado'), 'sucesso')
     await adminCarregarHistorico()
   } catch (erro) {
-    adminMostrarErroRelatorio(erro.message || 'Falha ao gerar o relatório.')
+    adminMostrarErroRelatorio(erro.message || t('admin.erroGerar'))
   } finally {
     if (botao) botao.disabled = false
   }
@@ -719,7 +719,7 @@ function adminVincularEventos() {
     const mostrar = campo.type === 'password'
     campo.type = mostrar ? 'text' : 'password'
     botao.setAttribute('aria-pressed', String(mostrar))
-    botao.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha')
+    botao.setAttribute('aria-label', mostrar ? t('admin.ocultarSenha') : t('admin.mostrarSenha'))
     campo.focus()
   })
 
@@ -786,19 +786,19 @@ function adminVincularEventos() {
         const resposta = await adminRequisicao('/relatorios/' + encodeURIComponent(id))
         adminRenderizarDetalhe(resposta.dados)
       } catch (erro) {
-        toast('Não foi possível abrir o relatório.', 'erro')
+        toast(t('admin.erroAbrir'), 'erro')
       }
       return
     }
-    if (acao === 'excluir' && window.confirm('Excluir este relatório do histórico?')) {
+    if (acao === 'excluir' && window.confirm(t('admin.confirmarExcluir'))) {
       try {
         await adminRequisicao('/relatorios/' + encodeURIComponent(id), { metodo: 'DELETE' })
         const detalhe = adminSel('#detalheRelatorio')
         if (detalhe) detalhe.hidden = true
         await adminCarregarHistorico()
-        toast('Relatório removido.', 'sucesso')
+        toast(t('admin.relatorioRemovido'), 'sucesso')
       } catch (erro) {
-        toast('Não foi possível excluir o relatório.', 'erro')
+        toast(t('admin.erroExcluir'), 'erro')
       }
     }
   })
@@ -824,6 +824,13 @@ function adminIniciar() {
 
   adminVerificarSessao()
 }
+
+document.addEventListener('idioma:alterado', function () {
+  adminAtualizarIconesTema()
+  if (!estadoAdmin.autenticado) return
+  adminDefinirTexto('adminSaudacao', t('admin.saudacaoUsuario', { nome: estadoAdmin.usuario?.nome || t('admin.administrador') }))
+  adminCarregarPainel(true)
+})
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', adminIniciar)

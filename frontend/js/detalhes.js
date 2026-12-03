@@ -122,8 +122,8 @@ function renderizarCabecalho(curso) {
     '<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white ring-1 ring-gray-200 rounded-full font-semibold text-gray-700">' +
     ICONES.casa + ' ' + escapeHTML(curso.cidade || '') + '/' + escapeHTML(curso.estado || '') +
     '</span>' +
-    '<span class="px-3 py-1 bg-white ring-1 ring-gray-200 rounded-full font-semibold text-gray-700">' + escapeHTML(curso.modalidade || t('detalhes.presencial')) + '</span>' +
-    '<span class="px-3 py-1 bg-white ring-1 ring-gray-200 rounded-full font-semibold text-gray-700">' + escapeHTML(curso.grau || '\u2014') + '</span>' +
+    '<span class="px-3 py-1 bg-white ring-1 ring-gray-200 rounded-full font-semibold text-gray-700">' + escapeHTML(curso.modalidade ? traduzirRotulo(curso.modalidade) : t('detalhes.presencial')) + '</span>' +
+    '<span class="px-3 py-1 bg-white ring-1 ring-gray-200 rounded-full font-semibold text-gray-700">' + escapeHTML(curso.grau ? traduzirRotulo(curso.grau) : '\u2014') + '</span>' +
     (curso.duracao_semestres ? '<span class="px-3 py-1 bg-white ring-1 ring-gray-200 rounded-full font-semibold text-gray-700">' + escapeHTML(t('detalhes.semestres', { quantidade: curso.duracao_semestres })) + '</span>' : '') +
     '</div>' +
     '</div>' +
@@ -218,9 +218,9 @@ function renderizarCursosInstituicao(curso) {
   for (const c of cursos) {
     html += '<div class="bg-white rounded-xl ring-1 ring-gray-200 p-4">' +
       '<h4 class="font-bold text-gray-900">' + escapeHTML(c.nome) + '</h4>'
-    if (c.modalidade) html += '<span class="text-xs bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-medium mt-1 inline-block">' + escapeHTML(c.modalidade) + '</span>'
-    if (c.grau) html += '<span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-medium mt-1 inline-block ml-1">' + escapeHTML(c.grau) + '</span>'
-    if (c.turno) html += '<span class="text-xs bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full font-medium mt-1 inline-block ml-1">' + escapeHTML(c.turno) + '</span>'
+    if (c.modalidade) html += '<span class="text-xs bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-medium mt-1 inline-block">' + escapeHTML(traduzirRotulo(c.modalidade)) + '</span>'
+    if (c.grau) html += '<span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-medium mt-1 inline-block ml-1">' + escapeHTML(traduzirRotulo(c.grau)) + '</span>'
+    if (c.turno) html += '<span class="text-xs bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full font-medium mt-1 inline-block ml-1">' + escapeHTML(traduzirRotulo(c.turno)) + '</span>'
     html += '</div>'
   }
   html += '</div>'

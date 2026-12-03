@@ -55,8 +55,8 @@ function detalheCursoDemo(id) {
     ],
     custos: { moradia: 700, alimentacao: 500, transporte: 180, outros: 250, cidade: curso.cidade, estado: curso.estado },
     auxilios: [
-      { nome: 'Bolsa Perman\u00eancia', tipo: 'bolsa', descricao: 'Bolsa para estudantes de baixa renda' },
-      { nome: 'Aux\u00edlio Alimenta\u00e7\u00e3o', tipo: 'aux\u00edlio', descricao: 'Aux\u00edlio mensal de R$500' }
+      { nome: 'Bolsa Perman\u00eancia', tipo: 'bolsa', descricao: t('demo.bolsaPermanenciaDescricao'), descricaoChave: 'demo.bolsaPermanenciaDescricao' },
+      { nome: 'Aux\u00edlio Alimenta\u00e7\u00e3o', tipo: 'aux\u00edlio', descricao: t('demo.auxilioAlimentacaoDescricao'), descricaoChave: 'demo.auxilioAlimentacaoDescricao' }
     ],
     mercado: { demanda: curso.demanda || 'media', regiao: 'Centro-Oeste', salario_medio: 4500, vagas_estagio: 15, fonte: 'IBGE' }
   })

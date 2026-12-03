@@ -17,7 +17,7 @@ function cardResultado(curso) {
   const destino = base + '/paginas/detalhes.html?id=' + encodeURIComponent(curso.id)
 
   return '<article data-curso-id="' + escapeHTML(curso.id) + '" data-destino="' + escapeHTML(destino) + '" ' +
-    'class="app-card curso-card" role="link" tabindex="0" aria-label="Ver detalhes de ' + escapeHTML(curso.nome) + '">' +
+    'class="app-card curso-card" role="link" tabindex="0" aria-label="' + escapeHTML(t('comum.verDetalhesDe', { nome: curso.nome })) + '">' +
     '<div class="curso-card-topo">' +
     '<div style="min-width:0">' +
     '<span class="eyebrow">' + escapeHTML(sigla || nomeInst) + '</span>' +
@@ -37,16 +37,16 @@ function cardResultado(curso) {
     'class="icon-btn" title="' + favLabel + '">' + iconeFav + '</button>' +
     '</div>' +
     '<div class="metadados">' +
-    (categoria ? '<span class="badge">' + escapeHTML(categoria) + '</span>' : '') +
-    (tipoInst ? '<span class="badge">' + escapeHTML(String(tipoInst).replace(/_/g, ' ')) + '</span>' : '') +
-    (grau ? '<span class="badge">' + escapeHTML(grau) + '</span>' : '') +
-    (modalidade ? '<span class="badge badge-sucesso">' + escapeHTML(modalidade) + '</span>' : '') +
-    (turno ? '<span class="badge">' + escapeHTML(turno) + '</span>' : '') +
+    (categoria ? '<span class="badge">' + escapeHTML(traduzirRotulo(categoria)) + '</span>' : '') +
+    (tipoInst ? '<span class="badge">' + escapeHTML(traduzirRotulo(String(tipoInst).replace(/_/g, ' '))) + '</span>' : '') +
+    (grau ? '<span class="badge">' + escapeHTML(traduzirRotulo(grau)) + '</span>' : '') +
+    (modalidade ? '<span class="badge badge-sucesso">' + escapeHTML(traduzirRotulo(modalidade)) + '</span>' : '') +
+    (turno ? '<span class="badge">' + escapeHTML(traduzirRotulo(turno)) + '</span>' : '') +
     (cidade ? '<span class="badge">' + escapeHTML(cidade) + '/' + escapeHTML(uf) + '</span>' : '') +
     (campus ? '<span class="badge badge-alerta">' + escapeHTML(campus) + '</span>' : '') +
     (demanda ? badge(rotuloDemanda(demanda), corDemanda(demanda)) : '') +
     '</div>' +
-    '<div class="acoes"><span class="bento-seta">Ver detalhes →</span></div>' +
+    '<div class="acoes"><span class="bento-seta">' + t('comum.verDetalhes') + '</span></div>' +
     '</article>'
 }
 
@@ -118,9 +118,10 @@ function listaAuxilios(auxilios) {
     const urlSegura = a.url && /^https?:\/\//i.test(a.url)
       ? '<a href="' + escapeHTML(a.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-quiet btn-sm">' + t('comum.maisInfo') + '</a>'
       : ''
+    const descricao = a.descricaoChave ? t(a.descricaoChave) : a.descricao
     return '<article class="app-card">' +
       '<div class="curso-card-topo"><h3>' + escapeHTML(a.nome) + '</h3>' + badge(a.tipo === 'bolsa' ? t('auxilios.bolsa') : t('auxilios.auxilio'), cor) + '</div>' +
-      (a.descricao ? '<p style="color:var(--text-muted)">' + escapeHTML(a.descricao) + '</p>' : '') +
+      (descricao ? '<p style="color:var(--text-muted)">' + escapeHTML(descricao) + '</p>' : '') +
       (a.publico_alvo ? '<p style="color:var(--text-subtle);font-size:.78rem">' + escapeHTML(t('comum.publicoAlvo', { valor: a.publico_alvo })) + '</p>' : '') +
       '<div class="acoes">' + urlSegura + (a.coletado_em ? badge(t('comum.dadosAbertos'), '') : '') + '</div>' +
       '</article>'

@@ -1,4 +1,4 @@
-const NOME_CACHE = 'ingresso-v4'
+const NOME_CACHE = 'ingresso-v5'
 
 const RAIZ = self.registration.scope
 
@@ -17,6 +17,7 @@ const PRECACHE = [
   './icons/favicon-32.png',
   './icons/icon.svg',
   './js/config.js',
+  './js/dadosEstaticos.js',
   './js/api.js',
   './js/traducoes.js',
   './js/i18n.js',

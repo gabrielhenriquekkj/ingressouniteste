@@ -122,7 +122,7 @@ const TRADUCOES = {
     'comum.verDetalhes': 'Ver detalhes →',
     'comum.verDetalhesDe': 'Ver detalhes de {nome}',
     'comum.rodapeProjeto': '© 2026 Ingresso Universitário — Projeto Integrador I · Grupo 3',
-    'comum.rodapeDados': 'Dados de demonstração. A fonte de cada informação é exibida nas páginas de detalhes.',
+    'comum.rodapeDados': 'Dados oficiais do SiSU 2026 e estimativas. A fonte de cada informação é exibida nas páginas de detalhes.',
 
     'auxilios.vazio': 'Nenhuma bolsa ou auxílio encontrado para esta instituição.',
     'auxilios.bolsa': 'bolsa',
@@ -430,7 +430,7 @@ const TRADUCOES = {
     'comum.verDetalhes': 'View details →',
     'comum.verDetalhesDe': 'View details for {nome}',
     'comum.rodapeProjeto': '© 2026 University Admission — Integrated Project I · Group 3',
-    'comum.rodapeDados': 'Demo data. The source of each piece of information is shown on the details pages.',
+    'comum.rodapeDados': 'Official SiSU 2026 data and estimates. The source of each piece of information is shown on the details pages.',
 
     'auxilios.vazio': 'No scholarships or grants found for this institution.',
     'auxilios.bolsa': 'scholarship',
@@ -738,7 +738,7 @@ const TRADUCOES = {
     'comum.verDetalhes': 'Ver detalles →',
     'comum.verDetalhesDe': 'Ver detalles de {nome}',
     'comum.rodapeProjeto': '© 2026 Admisión Universitaria — Proyecto Integrador I · Grupo 3',
-    'comum.rodapeDados': 'Datos de demostración. La fuente de cada información se muestra en las páginas de detalles.',
+    'comum.rodapeDados': 'Datos oficiales del SiSU 2026 y estimaciones. La fuente de cada información se muestra en las páginas de detalles.',
 
     'auxilios.vazio': 'No se encontraron becas ni ayudas para esta institución.',
     'auxilios.bolsa': 'beca',

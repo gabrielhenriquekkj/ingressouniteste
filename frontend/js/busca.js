@@ -120,7 +120,7 @@ async function buscarCursos(filtros, adicionar) {
   if (filtros.q) params.set('q', filtros.q)
   if (filtros.uf) params.set('estado', filtros.uf)
   if (filtros.categoria) params.set('categoria', filtros.categoria)
-  params.set('page', adicionar ? Math.ceil((paginaAtual + POR_PAGINA) / POR_PAGINA) : 1)
+  params.set('page', adicionar ? paginaAtual + 1 : 1)
   params.set('limit', POR_PAGINA)
 
   try {
@@ -129,9 +129,10 @@ async function buscarCursos(filtros, adicionar) {
       return { cursos: [], total: 0 }
     }
     const todosCursos = [...(resultado.dados.cursos || []), ...(resultado.dados.instituicoes || [])]
+    const paginacao = resultado.paginacao || resultado.dados.paginacao || {}
     return {
       cursos: todosCursos,
-      total: (resultado.paginacao ? resultado.paginacao.total_cursos : 0) + (resultado.paginacao ? resultado.paginacao.total_instituicoes : 0)
+      total: (paginacao.total_cursos || 0) + (paginacao.total_instituicoes || 0)
     }
   } catch (e) {
     throw e
@@ -164,11 +165,11 @@ async function executarBusca(adicionar) {
 
     if (adicionar) {
       listaCompleta = listaCompleta.concat(cursos)
-      paginaAtual = listaCompleta.length
+      paginaAtual = paginaAtual + 1
     } else {
       listaCompleta = cursos
       totalResultados = resultado.total
-      paginaAtual = cursos.length
+      paginaAtual = 1
     }
 
     renderizarResultados(cursos, adicionar)

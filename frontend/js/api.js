@@ -150,7 +150,11 @@ function responderEstatico(caminho) {
 
 async function api(metodo, caminho, corpo) {
   if (metodo === 'GET' && await usarDadosDemo()) {
-    const alternativa = responderEstatico(caminho)
+    let alternativa = null
+    if (typeof window.responderEstaticoReal === 'function') {
+      alternativa = await window.responderEstaticoReal(caminho)
+    }
+    if (!alternativa) alternativa = responderEstatico(caminho)
     if (alternativa) {
       if (alternativa.sucesso === false) throw new Error(alternativa.mensagem || t('api.falha'))
       return alternativa
